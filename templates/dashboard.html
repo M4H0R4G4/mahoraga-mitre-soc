@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MITRE ATT&CK – Mahoraga SOC</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: radial-gradient(circle at center, #1a0000 0%, #000000 70%);
+            animation: pulseBG 6s infinite alternate;
+            color: white;
+        }
+
+        @keyframes pulseBG {
+            from { background-color: #000000; }
+            to { background-color: #1a0000; }
+        }
+
+        .container {
+            width: 90%;
+            margin: auto;
+            padding-top: 40px;
+        }
+
+        h1 {
+            color: #ff2e2e;
+        }
+
+        /* ===== LOGOUT ===== */
+        .logout {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            text-decoration: none;
+            color: white;
+            background: #ff0000;
+            padding: 8px 14px;
+            border-radius: 6px;
+        }
+
+        /* ===== STATS ===== */
+        .stats {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 40px;
+            align-items: center;
+        }
+
+        .stat-card {
+            flex: 1;
+            background: #0d0d0d;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #ff0000;
+            text-align: center;
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.3);
+        }
+
+        /* ===== GAUGE ===== */
+        .gauge-container {
+            width: 200px;
+            margin: auto;
+        }
+
+        /* ===== TECH GRID ===== */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .tech-card {
+            background: #0d0d0d;
+            border: 1px solid #ff0000;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.3);
+            transition: 0.3s;
+        }
+
+        .tech-card:hover {
+            box-shadow: 0 0 25px rgba(255, 0, 0, 0.7);
+            transform: translateY(-5px);
+        }
+
+        .badge-id {
+            background: #ff0000;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .detected {
+            background: #16a34a;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 12px;
+        }
+
+        .not-detected {
+            background: #ff0000;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 12px;
+        }
+
+        .severity-bar {
+            margin-top: 10px;
+            height: 8px;
+            background: #333;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .severity-fill {
+            height: 100%;
+            background: #ff0000;
+        }
+
+        /* ===== HEATMAP ===== */
+        .heatmap {
+            margin-top: 60px;
+        }
+
+        .heatmap-boxes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .heat-box {
+            padding: 14px 20px;
+            border-radius: 10px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .heat-detected {
+            background: #16a34a;
+        }
+
+        .heat-not-detected {
+            background: #ff0000;
+        }
+
+        .heat-box:hover {
+            transform: scale(1.1);
+        }
+
+        /* ===== TIMELINE ===== */
+        .timeline {
+            margin-top: 70px;
+        }
+
+        .timeline-item {
+            margin: 10px 0;
+            padding: 10px;
+            border-left: 3px solid #ff0000;
+            opacity: 0;
+            animation: fadeIn 1s forwards;
+        }
+
+        .timeline-item:nth-child(1) { animation-delay: 0.5s; }
+        .timeline-item:nth-child(2) { animation-delay: 1s; }
+        .timeline-item:nth-child(3) { animation-delay: 1.5s; }
+        .timeline-item:nth-child(4) { animation-delay: 2s; }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        /* ===== MAHORAGA ===== */
+        .mahoraga-img {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 180px;
+            opacity: 0.9;
+            animation: glow 3s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 5px red); }
+            to { filter: drop-shadow(0 0 20px red); }
+        }
+
+    </style>
+</head>
+<body>
+
+<a href="{{ url_for('logout') }}" class="logout">Logout</a>
+
+<div class="container">
+
+    <h1>MITRE ATT&CK – Mahoraga SOC</h1>
+
+    <div class="stats">
+        <div class="stat-card">
+            <h2>{{ techniques|length }}</h2>
+            <p>Total Techniques</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="gauge-container">
+                <canvas id="riskGauge"></canvas>
+            </div>
+            <p>Risk Score</p>
+        </div>
+
+        <div class="stat-card">
+            <h2 style="color:#16a34a;">ACTIVE</h2>
+            <p>Simulation Status</p>
+        </div>
+    </div>
+
+    <div class="grid">
+        {% for tech in techniques %}
+        <div class="tech-card">
+            <span class="badge-id">{{ tech.id }}</span>
+            <h3>{{ tech.name }}</h3>
+            <p><strong>Tactic:</strong> {{ tech.tactic }}</p>
+            <p><strong>Kill Chain:</strong> {{ tech.ckc_phase }}</p>
+
+            <p>
+                <strong>Detection:</strong>
+                {% if tech.detected %}
+                    <span class="detected">DETECTED</span>
+                {% else %}
+                    <span class="not-detected">NOT DETECTED</span>
+                {% endif %}
+            </p>
+
+            <div class="severity-bar">
+                <div class="severity-fill" style="width: {{ tech.severity * 20 }}%;"></div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- HEATMAP -->
+    <div class="heatmap">
+        <h2 style="color:#ff2e2e;">MITRE Heatmap</h2>
+        <div class="heatmap-boxes">
+            {% for tech in techniques %}
+                <div class="heat-box {% if tech.detected %}heat-detected{% else %}heat-not-detected{% endif %}">
+                    {{ tech.id }}
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- TIMELINE -->
+    <div class="timeline">
+        <h2 style="color:#ff2e2e;">Kill Chain Timeline</h2>
+        {% for tech in techniques %}
+            <div class="timeline-item">
+                {{ tech.ckc_phase }} → {{ tech.name }}
+            </div>
+        {% endfor %}
+    </div>
+
+</div>
+
+<img src="{{ url_for('static', filename='images/mahoraga.png') }}" class="mahoraga-img">
+
+<script>
+    const ctx = document.getElementById('riskGauge').getContext('2d');
+    new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+            datasets: [{
+                data: [{{ score }}, 30-{{ score }}],
+                backgroundColor: ['#ff0000', '#222'],
+                borderWidth: 0
+            }]
+        },
+        options: {
+            cutout: '70%',
+            plugins: { legend: { display: false } }
+        }
+    });
+</script>
+
+</body>
+</html>

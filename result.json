@@ -1,0 +1,38 @@
+[
+    {
+        "technique_id": "T1566",
+        "name": "Phishing",
+        "tactic": "Initial Access",
+        "description": "Adversaries send fraudulent messages to gain access."
+    },
+    {
+        "technique_id": "T1059",
+        "name": "Command and Scripting Interpreter",
+        "tactic": "Execution",
+        "description": "Execution of commands via scripting."
+    },
+    {
+        "technique_id": "T1547",
+        "name": "Boot or Logon Autostart Execution",
+        "tactic": "Persistence",
+        "description": "Maintaining persistence via startup mechanisms."
+    },
+    {
+        "technique_id": "T1003",
+        "name": "Credential Dumping",
+        "tactic": "Credential Access",
+        "description": "Extracting credentials from operating systems."
+    },
+    {
+        "technique_id": "T1021",
+        "name": "Remote Services",
+        "tactic": "Lateral Movement",
+        "description": "Moving laterally using remote services."
+    },
+    {
+        "technique_id": "T1041",
+        "name": "Exfiltration Over C2 Channel",
+        "tactic": "Exfiltration",
+        "description": "Exfiltration of data over command and control channel."
+    }
+]

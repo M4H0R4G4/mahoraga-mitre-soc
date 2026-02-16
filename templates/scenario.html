@@ -1,0 +1,23 @@
+<h2>Attack Timeline</h2>
+
+<div class="timeline">
+    {% for step in timeline %}
+        <div class="timeline-step">
+            <h5>{{ step.id }} - {{ step.name }}</h5>
+            <p>{{ step.ckc_phase }}</p>
+        </div>
+    {% endfor %}
+</div>
+
+<style>
+.timeline-step {
+    border-left: 4px solid red;
+    padding-left: 15px;
+    margin-bottom: 20px;
+    animation: fadeIn 1s ease-in;
+}
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+</style>

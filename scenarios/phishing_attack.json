@@ -1,0 +1,11 @@
+{
+    "name": "Phishing Attack Scenario",
+    "techniques": [
+        "T1566",
+        "T1059",
+        "T1547",
+        "T1003",
+        "T1021",
+        "T1041"
+    ]
+}
