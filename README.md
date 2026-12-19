@@ -1,112 +1,28 @@
-# 🧠 Mahoraga MITRE SOC Platform
+# Mahoraga MITRE SOC Platform
 
-![Python](https://img.shields.io/badge/Python-3.11-blue)
-![Flask](https://img.shields.io/badge/Framework-Flask-black)
-![Docker](https://img.shields.io/badge/Container-Docker-blue)
-![License](https://img.shields.io/badge/License-MIT-green)
-![Status](https://img.shields.io/badge/Status-Active-red)
+![Painel do laboratório Mahoraga: indicadores de detecção e visualizações de risco](static/images/dashboard_preview.png)
 
-Uma plataforma interativa baseada no framework **MITRE ATT&CK** para
-simulação de técnicas ofensivas, detecção e análise de risco em ambiente
-estilo SOC.
+**Projeto de portfólio Blue Team | Laboratório de triagem SOC | Matheus Costa Silva**
 
-> ⚔️ System Adapting to Threats
+## O problema
 
-------------------------------------------------------------------------
+Um alerta isolado diz pouco sobre um incidente. Criei o Mahoraga para praticar a leitura de sinais em um painel: partir de um indicador de detecção, entender a técnica associada no MITRE ATT&CK e situá-la em uma linha do tempo. O painel é didático; não é um SIEM de produção nem confirma comprometimento sozinho.
 
-## 📸 Preview
+## O que implementei
 
-### 🔐 Login Interface
+- **Painel de risco e detecção:** indicador de risco e sinalização visual das detecções do laboratório.
+- **Mapa de técnicas:** visualização inspirada no MITRE ATT&CK Navigator para contextualizar o alerta.
+- **Linha do tempo:** visualização da Cyber Kill Chain para organizar as etapas do cenário.
+- **Aplicação web:** Python, Flask e Chart.js, com Gunicorn e empacotamento em Docker.
 
-![Login Preview](static/images/login_preview.png)
+## Como eu leria um alerta
 
-### 📊 Dashboard SOC
+**Exemplo hipotético:** o painel sinaliza execução incomum de PowerShell em uma estação. Eu usaria a técnica associada como ponto de partida, não como veredito. Conferiria o processo de origem, o horário e se existe uma explicação legítima, como uma rotina administrativa. Se o padrão continuasse sem explicação, documentaria a linha do tempo e escalaria para investigação. A validação em logs ocorreria fora do painel; este exemplo não representa uma detecção real.
 
-![Dashboard Preview](static/images/dashboard_preview.png)
+## Estrutura e escopo
 
-------------------------------------------------------------------------
+`app.py` é a aplicação Flask; `detection.py` e `techniques.py` dão suporte ao laboratório. As interfaces ficam em `templates/` e `static/`. O `Dockerfile` empacota a aplicação.
 
-## 🚀 Features
+Use apenas em ambiente isolado, sem dados de clientes nem exposição pública. Revise a autenticação e a configuração de execução antes de qualquer implantação. PostgreSQL, controle de acesso por função, API, exportação de relatórios e logs persistentes são itens de roadmap, não recursos da versão atual.
 
--   📊 Risk Score dinâmico (Gauge Chart)
--   🟢🔴 Indicadores visuais de detecção
--   🧠 Heatmap estilo MITRE Navigator
--   📡 Timeline da Cyber Kill Chain
--   🔐 Autenticação com hash seguro
--   🐳 Deploy com Docker + Gunicorn
--   🎨 Tema visual Red/Black (alto contraste)
-
-------------------------------------------------------------------------
-
-## 🏗️ Estrutura do Projeto
-
-mahoraga-mitre-soc/ ├── app.py ├── detection.py ├── techniques.py ├──
-requirements.txt ├── Dockerfile ├── templates/ ├── static/ └── README.md
-
-------------------------------------------------------------------------
-
-## 🛠️ Stack Tecnológica
-
--   Python 3.11
--   Flask
--   Gunicorn
--   Docker
--   Chart.js
--   HTML5 + CSS3
-
-------------------------------------------------------------------------
-
-## 🔐 Credenciais padrão
-
-Username: socadmin\
-Password: mitre123
-
-------------------------------------------------------------------------
-
-## 🐳 Docker
-
-Build:
-
-docker build -t mahoraga-soc .
-
-Run:
-
-docker run -p 10000:10000 mahoraga-soc
-
-Acesse:
-
-http://localhost:10000
-
-------------------------------------------------------------------------
-
-## 🚀 Deploy no Render
-
-1.  Suba no GitHub\
-2.  Crie novo Web Service\
-3.  Selecione Docker\
-4.  Deploy automático
-
-------------------------------------------------------------------------
-
-## 📊 Roadmap
-
--   [ ] PostgreSQL
--   [ ] RBAC
--   [ ] API REST
--   [ ] Exportação de relatório PDF
--   [ ] Logs persistentes
-
-------------------------------------------------------------------------
-
-## 📜 License
-
-MIT License - veja arquivo LICENSE para detalhes.
-
-------------------------------------------------------------------------
-
-## 👨‍💻 Autor
-
-Matheus Costa Silva\
-Cybersecurity \| Blue Team \| AppSec
-
-⭐ Se esse projeto foi útil, considere deixar uma estrela!
+Licença indicada pelo projeto: MIT.
